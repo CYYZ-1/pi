@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pi-python"
+version = "0.1.0"
+description = "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI - Python port"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.27.0",
+    "pydantic>=2.0",
+    "rich>=13.0",
+    "prompt-toolkit>=3.0",
+    "textual>=0.50",
+    "click>=8.0",
+    "python-dotenv>=1.0",
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.29.0",
+    "sse-starlette>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "ruff>=0.1",
+]
+
+[project.scripts]
+pi = "pi_coding_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["packages"]
+include = ["pi_ai*", "pi_agent_core*", "pi_tui*", "pi_coding_agent*", "pi_api*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
